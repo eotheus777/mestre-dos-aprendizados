@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mestre dos Aprendizados</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3fbf5;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    a { color: #007a33; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: #009c3b;
+      border-bottom: 4px solid #ffdf00;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-slot {
+      width: 48px;
+      height: 48px;
+      border: 2px dashed #ffdf00;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .site-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .header-inner .spacer { flex: 1; }
+    .btn {
+      background: #ffdf00;
+      color: #006b2a;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn:hover { background: #ffe94d; text-decoration: none; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    aside {
+      width: 220px;
+      background: #ffffff;
+      border: 1px solid #c8e6d0;
+      border-top: 4px solid #ffdf00;
+      border-radius: 12px;
+      padding: 16px;
+      flex-shrink: 0;
+    }
+    aside h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #006b2a;
+      margin-bottom: 10px;
+    }
+    aside ul { list-style: none; }
+    aside li a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #374151;
+    }
+    aside li a:hover {
+      background: #fff7b3;
+      color: #006b2a;
+      text-decoration: none;
+    }
+
+    .conteudo { flex: 1; }
+    .conteudo h1 {
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #006b2a;
+    }
+    .conteudo h2 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      color: #007a33;
+      scroll-margin-top: 80px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #c8e6d0;
+      border-left: 5px solid #009c3b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-block;
+      background: #ffdf00;
+      color: #006b2a;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 6px; color: #1f2937; }
+    .meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    details {
+      margin-top: 12px;
+      border-top: 1px solid #e8f5ec;
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      color: #007a33;
+      font-weight: bold;
+    }
+    .resposta {
+      background: #fffbe0;
+      border-left: 4px solid #ffdf00;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .resposta .meta { margin-bottom: 4px; }
+
+    footer {
+      background: #009c3b;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      padding: 20px;
+      border-top: 4px solid #ffdf00;
+    }
+
+    @media (max-width: 760px) {
+      main { flex-direction: column; }
+      aside { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-slot">
+        <img src="mestre.png" alt="Logo Mestre dos Aprendizados">
+      </div>
+      <span class="site-name">Mestre dos Aprendizados</span>
+      <span class="spacer"></span>
+      <a class="btn" href="pergunta.html">+ Fazer pergunta</a>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <h3>Matérias</h3>
+      <ul>
+        <li><a href="#matematica">Matemática</a></li>
+        <li><a href="#biologia">Biologia</a></li>
+        <li><a href="#fisica">Física</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#portugues">Português</a></li>
+      </ul>
+    </aside>
+
+    <section class="conteudo">
+      <h1>Perguntas recentes</h1>
+
+      <h2 id="matematica">Matemática</h2>
+      <div class="card">
+        <span class="tag">Matemática</span>
+        <h3>Como calcular a área de um triângulo?</h3>
+        <div class="meta">Por Ana • 28/11/2026 • 1 resposta</div>
+        <p>Preciso saber a fórmula e um exemplo com base 6 cm e altura 4 cm.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div class="resposta">
+            <div class="meta">Carlos • 28/11/2026</div>
+            <div>A área é (base × altura) / 2. Com base 6 cm e altura 4 cm: (6 × 4) / 2 = 12 cm².</div>
+          </div>
+        </details>
+      </div>
+
+      <h2 id="biologia">Biologia</h2>
+      <div class="card">
+        <span class="tag">Biologia</span>
+        <h3>Qual a diferença entre mitose e meiose?</h3>
+        <div class="meta">Por Lucas • 29/11/2026 • 1 resposta</div>
+        <p>Estou confuso com os dois processos de divisão celular.</p>
+        <details>
+          <summary>Ver resposta</summary>
+          <div class="resposta">
+            <div class="meta">Marina • 29/11/2026</div>
+            <div>A mitose produz duas células idênticas à original, com o mesmo número de cromossomos. A meiose produz quatro células com metade dos cromossomos, usadas na formação de gametas.</div>
+          </div>
+        </details>
+      </div>
+
+      <h2 id="fisica">Física</h2>
+      <div class="card">
+        <span class="tag">Física</span>
+        <h3>Qual a diferença entre velocidade e aceleração?</h3>
+        <div class="meta">Por Júlia • 30/11/2026 • 0 respostas</div>
+        <p>Sempre confundo os dois conceitos nas provas.</p>
+        <details>
+          <summary>Ver respostas</summary>
+          <div class="resposta">
+            <div>Ainda não há respostas para esta pergunta.</div>
+          </div>
+        </details>
+      </div>
+
+      <h2 id="historia">História</h2>
+      <div class="card">
+        <span class="tag">História</span>
+        <h3>Quais foram as causas da Primeira Guerra Mundial?</h3>
+        <div class="meta">Por Pedro • 30/11/2026 • 0 respostas</div>
+        <p>Preciso resumir as causas principais para um trabalho.</p>
+        <details>
+          <summary>Ver respostas</summary>
+          <div class="resposta">
+            <div>Ainda não há respostas para esta pergunta.</div>
+          </div>
+        </details>
+      </div>
+
+      <h2 id="portugues">Português</h2>
+      <div class="card">
+        <span class="tag">Português</span>
+        <h3>Quando se usa crase antes de palavras femininas?</h3>
+        <div class="meta">Por Beatriz • 01/12/2026 • 0 respostas</div>
+        <p>Tenho dúvidas sobre quando a crase é obrigatória.</p>
+        <details>
+          <summary>Ver respostas</summary>
+          <div class="resposta">
+            <div>Ainda não há respostas para esta pergunta.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Mestre dos Aprendizados</footer>
+
+</body>
+</html>

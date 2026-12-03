@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fazer pergunta - Mestre dos Aprendizados</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3fbf5;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    a { color: #007a33; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: #009c3b;
+      border-bottom: 4px solid #ffdf00;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-slot {
+      width: 48px;
+      height: 48px;
+      border: 2px dashed #ffdf00;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .site-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .header-inner .spacer { flex: 1; }
+    .btn {
+      background: #ffdf00;
+      color: #006b2a;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn:hover { background: #ffe94d; text-decoration: none; }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    .voltar {
+      display: inline-block;
+      margin-bottom: 16px;
+      font-weight: bold;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #c8e6d0;
+      border-left: 5px solid #009c3b;
+      border-top: 4px solid #ffdf00;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h1 {
+      font-size: 22px;
+      color: #006b2a;
+      margin-bottom: 6px;
+    }
+    .card > p {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .campo { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c8e6d0;
+      border-radius: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      background: #ffffff;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #009c3b;
+      box-shadow: 0 0 0 3px #fff7b3;
+    }
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .botoes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-enviar {
+      background: #009c3b;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-enviar:hover { background: #007a33; }
+    .btn-cancelar {
+      background: #fffbe0;
+      color: #006b2a;
+      border: 1px solid #ffdf00;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .btn-cancelar:hover { background: #fff7b3; text-decoration: none; }
+
+    .dica {
+      background: #fffbe0;
+      border-left: 4px solid #ffdf00;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .erro {
+      display: none;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+    input#email:not(:placeholder-shown):invalid {
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px #fee2e2;
+    }
+    input#email:not(:placeholder-shown):invalid ~ .erro {
+      display: block;
+    }
+
+    footer {
+      background: #009c3b;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      padding: 20px;
+      border-top: 4px solid #ffdf00;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-slot">
+        <img src="mestre.png" alt="Logo Mestre dos Aprendizados">
+      </div>
+      <span class="site-name">Mestre dos Aprendizados</span>
+      <span class="spacer"></span>
+      <a class="btn" href="#">+ Fazer pergunta</a>
+    </div>
+  </header>
+
+  <main>
+    <a class="voltar" href="index.html">← Voltar para as perguntas</a>
+
+    <div class="card">
+      <h1>Fazer uma pergunta</h1>
+      <p>Descreva sua dúvida com clareza para receber respostas melhores.</p>
+
+      <div class="dica">
+        <strong>Dica:</strong> inclua o que você já tentou e os dados do exercício, se houver.
+      </div>
+
+      <form action="index.html" method="post">
+        <div class="campo">
+          <label for="email">Coloque o seu E-mail</label>
+          <input type="email" id="email" name="email"
+                 placeholder="Ex.: seu.email@gmail.com"
+                 required
+                 pattern="[a-zA-Z0-9._%+\-]+@(gmail\.com|outlook\.com|hotmail\.com|live\.com|msn\.com|yahoo\.com|yahoo\.com\.br|icloud\.com|bol\.com\.br|uol\.com\.br|terra\.com\.br|protonmail\.com)"
+                 title="Erro, tipo de email não aceito">
+          <span class="erro">Erro, tipo de email não aceito</span>
+        </div>
+
+        <div class="campo">
+          <label for="materia">Matéria</label>
+          <select id="materia" name="materia" required>
+            <option value="">Selecione uma matéria</option>
+            <option>Matemática</option>
+            <option>Português</option>
+            <option>Física</option>
+            <option>Química</option>
+            <option>Biologia</option>
+            <option>História</option>
+            <option>Geografia</option>
+            <option>Inglês</option>
+            <option>Programação</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="texto">Detalhes da pergunta</label>
+          <textarea id="texto" name="texto" placeholder="Escreva aqui sua dúvida em detalhes..." required></textarea>
+        </div>
+
+        <div class="botoes">
+          <a class="btn-cancelar" href="index.html">Cancelar</a>
+          <button class="btn-enviar" type="submit">Publicar pergunta</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>© 2026 Mestre dos Aprendizados</footer>
+
+</body>
+</html>
